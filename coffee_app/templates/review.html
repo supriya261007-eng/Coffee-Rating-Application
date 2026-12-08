@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% block title %}Review {{ c['name'] }}{% endblock %}{% block body %}
+<h1>Review {{ c['name'] }}</h1>
+<form method="post" class="stack"><textarea name="text" rows="5" placeholder="What did you taste?" required></textarea>
+<div><button>Post review</button> <a href="{{ url_for('detail', id=c['id']) }}">Cancel</a></div></form>
+{% endblock %}

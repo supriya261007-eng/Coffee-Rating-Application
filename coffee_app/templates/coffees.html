@@ -1,0 +1,11 @@
+{% extends "base.html" %}{% block title %}Coffee list{% endblock %}{% block body %}
+<h1>All coffee</h1>
+<form method="get" class="stack" style="margin:12px 0 20px;max-width:none;grid-template-columns:1fr auto">
+ <input name="q" value="{{ search }}" placeholder="Search by name" aria-label="Search coffee"><button>Search</button></form>
+{% include "_list.html" %}
+<form method="post" action="{{ url_for('add') }}" class="stack" style="margin-top:28px;background:var(--panel);padding:16px;border-radius:10px;max-width:none">
+ <h2 style="margin:0">Add a coffee</h2>
+ <input name="name" placeholder="Name" required>
+ <input name="description" placeholder="Short description">
+ <button>Add coffee</button></form>
+{% endblock %}

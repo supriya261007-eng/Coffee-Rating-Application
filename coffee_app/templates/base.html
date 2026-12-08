@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}Coffee{% endblock %} | The Great Coffee</title>
+<style>
+:root{--bg:#2b1d14;--panel:#3a281c;--card:#f3e6d3;--ink:#2b1d14;--muted:#7a6350;--accent:#d9a441;--btn:#2f7fd1;--bad:#b3402a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--card);font-family:Georgia,serif;line-height:1.5}
+header{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;padding:14px 20px;background:var(--panel)}
+.brand{font-size:1.25rem;font-weight:bold;color:var(--accent);text-decoration:none}
+nav{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+nav a{color:var(--card);text-decoration:none} nav a:hover{color:var(--accent)}
+main{max-width:720px;margin:0 auto;padding:24px 16px 48px}
+h1{margin:0 0 4px} h2{margin:28px 0 10px;font-size:1.15rem}
+a{color:var(--accent)} .muted{color:#c9b59d}
+.flash{background:var(--accent);color:var(--ink);padding:10px 14px;border-radius:8px}
+form.inline{display:inline;margin:0}
+button,.btn{font:inherit;cursor:pointer;border:0;border-radius:6px;padding:8px 14px;background:var(--accent);color:var(--ink);font-weight:bold;text-decoration:none;display:inline-block}
+button.link{background:none;color:var(--card);padding:0;font-weight:normal}
+button.danger{background:var(--bad);color:#fff}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.list{list-style:none;padding:0;margin:0;display:grid;gap:12px}
+.list li,.box{background:var(--card);color:var(--ink);border-radius:10px;padding:14px 16px}
+.list li{display:flex;gap:14px;align-items:center}
+.info{flex:1} .name{font-weight:bold;font-size:1.1rem;color:var(--ink)}
+.desc{color:var(--muted);font-size:.92rem} .meta{font-family:system-ui,sans-serif;font-size:.88rem;margin-top:4px}
+.stars{color:#c98a0b;letter-spacing:2px}
+.acts{display:flex;gap:8px} .acts button{width:44px;height:44px;font-size:1.4rem;padding:0}
+.acts .vote{background:var(--btn);color:#fff} .acts .fav{background:#e4d2b8;color:#b3402a}
+form.stack{display:grid;gap:10px;max-width:420px}
+input,textarea{font:inherit;padding:10px;border-radius:6px;border:0;width:100%}
+.box input,.box textarea{background:#fff;border:1px solid #cdb89b}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px}
+.stats .box{text-align:center} .stats b{display:block;font-size:1.6rem}
+.bar{height:10px;background:var(--accent);border-radius:5px;margin-top:4px}
+.rate-row{display:flex;gap:10px;flex-wrap:wrap}
+.rate-row label{background:var(--card);color:var(--ink);padding:10px 14px;border-radius:8px;cursor:pointer}
+table{width:100%;border-collapse:collapse;background:var(--card);color:var(--ink);border-radius:10px;overflow:hidden}
+td,th{padding:8px 12px;text-align:left;border-bottom:1px solid #d8c5aa;vertical-align:top}
+.scroll{overflow-x:auto}
+</style></head><body>
+<header><a class="brand" href="{{ url_for('home') }}">The Great Coffee</a>
+<nav><a href="{{ url_for('coffees') }}">Coffee</a>
+{% if g.user %}<a href="{{ url_for('favorites') }}">Favorites</a><a href="{{ url_for('dashboard') }}">Dashboard</a>
+{% if g.user['is_admin'] %}<a href="{{ url_for('admin') }}">Admin</a>{% endif %}
+<form class="inline" method="post" action="{{ url_for('logout') }}"><button class="link">Log out ({{ g.user['username'] }})</button></form>
+{% else %}<a href="{{ url_for('login') }}">Log in</a><a href="{{ url_for('register') }}">Register</a>{% endif %}</nav></header>
+<main>{% for m in get_flashed_messages() %}<p class="flash">{{ m }}</p>{% endfor %}{% block body %}{% endblock %}</main>
+</body></html>

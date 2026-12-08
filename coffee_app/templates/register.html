@@ -1,0 +1,6 @@
+{% extends "base.html" %}{% block title %}Register{% endblock %}{% block body %}
+<h1>Create an account</h1>
+<form method="post" class="stack"><input name="username" placeholder="Username (3+ characters)" required minlength="3">
+<input name="password" type="password" placeholder="Password (6+ characters)" required minlength="6"><button>Create account</button></form>
+<p class="muted">Already registered? <a href="{{ url_for('login') }}">Log in</a></p>
+{% endblock %}

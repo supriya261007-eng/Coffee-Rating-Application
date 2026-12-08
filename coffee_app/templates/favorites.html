@@ -1,0 +1,4 @@
+{% extends "base.html" %}{% block title %}Favorites{% endblock %}{% block body %}
+<h1>Your favorites</h1>
+{% if not coffees %}<p class="muted">No saved coffee yet. Tap ♡ on any coffee to save it.</p>{% endif %}
+{% include "_list.html" %}{% endblock %}

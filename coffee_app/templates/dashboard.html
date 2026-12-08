@@ -1,0 +1,12 @@
+{% extends "base.html" %}{% block title %}Dashboard{% endblock %}{% block body %}
+<h1>Dashboard</h1>
+<h2>Overall</h2><div class="stats">{% for k, v in stats.items() %}<div class="box"><b>{{ v }}</b>{{ k }}</div>{% endfor %}</div>
+<h2>Your activity</h2><div class="stats">{% for k, v in mine.items() %}<div class="box"><b>{{ v }}</b>{{ k }}</div>{% endfor %}</div>
+<h2>Most voted</h2>
+{% set top = top_voted[0]['votes'] if top_voted and top_voted[0]['votes'] else 1 %}
+{% for c in top_voted %}<div style="margin-bottom:10px"><a href="{{ url_for('detail', id=c['id']) }}">{{ c['name'] }}</a> ({{ c['votes'] }})
+ <div class="bar" style="width:{{ (c['votes'] * 100 / top)|round|int }}%"></div></div>{% endfor %}
+<h2>Best rated</h2>
+{% for c in best %}<div>{{ c['name'] }} <span class="stars">{{ '★' * (c['avg']|round|int) }}</span> {{ c['avg'] }} ({{ c['n'] }})</div>
+{% else %}<p class="muted">No ratings yet.</p>{% endfor %}
+{% endblock %}

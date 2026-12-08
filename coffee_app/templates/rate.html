@@ -1,0 +1,6 @@
+{% extends "base.html" %}{% block title %}Rate {{ c['name'] }}{% endblock %}{% block body %}
+<h1>Rate {{ c['name'] }}</h1>
+<form method="post"><div class="rate-row">
+{% for i in range(1, 6) %}<label><input type="radio" name="stars" value="{{ i }}" style="width:auto" {{ 'checked' if mine == i }}> {{ '★' * i }}</label>{% endfor %}
+</div><p><button>Save rating</button> <a href="{{ url_for('detail', id=c['id']) }}">Cancel</a></p></form>
+{% endblock %}

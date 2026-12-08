@@ -1,0 +1,13 @@
+{% if not coffees %}<p class="muted">Nothing here yet.</p>{% endif %}
+<ul class="list">
+{% for c in coffees %}
+<li><div class="info">
+  <a class="name" href="{{ url_for('detail', id=c['id']) }}">{{ c['name'] }}</a>
+  <div class="desc">{{ c['description'] }}</div>
+  <div class="meta"><span class="stars" aria-label="{{ c['avg'] }} out of 5">{{ '★' * (c['avg']|round|int) }}{{ '☆' * (5 - (c['avg']|round|int)) }}</span>
+   {{ c['avg'] }} from {{ c['n'] }} ratings &nbsp; Votes: <b>{{ c['votes'] }}</b></div></div>
+ <div class="acts">
+  <form method="post" action="{{ url_for('vote', id=c['id']) }}"><button class="vote" aria-label="Vote for {{ c['name'] }}">+</button></form>
+  {% if g.user %}<form method="post" action="{{ url_for('favorite', id=c['id']) }}"><button class="fav" aria-label="Toggle favorite for {{ c['name'] }}">{{ '♥' if c['id'] in favs else '♡' }}</button></form>{% endif %}
+ </div></li>
+{% endfor %}</ul>

@@ -1,0 +1,6 @@
+{% extends "base.html" %}{% block title %}Home{% endblock %}{% block body %}
+<h1>The Great Coffee Rating App</h1>
+<p class="muted">Vote, rate and review your favorite cups.</p>
+<h2>Popular coffee</h2>{% include "_list.html" %}
+<p><a class="btn" href="{{ url_for('coffees') }}">See all coffee</a></p>
+{% endblock %}

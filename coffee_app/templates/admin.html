@@ -1,0 +1,16 @@
+{% extends "base.html" %}{% block title %}Admin{% endblock %}{% block body %}
+<h1>Admin panel</h1>
+<h2>Add coffee</h2>
+<form method="post" action="{{ url_for('admin_add') }}" class="stack"><input name="name" placeholder="Name" required>
+<input name="description" placeholder="Short description"><button>Add coffee</button></form>
+<h2>Coffee</h2><div class="scroll"><table>
+{% for c in coffees %}<tr><td>{{ c['name'] }}</td><td>{{ c['votes'] }} votes</td>
+<td><form method="post" action="{{ url_for('admin_delete_coffee', id=c['id']) }}" onsubmit="return confirm('Delete {{ c['name']|e }} and its ratings and reviews?')"><button class="danger">Delete</button></form></td></tr>{% endfor %}</table></div>
+<h2>Recent reviews</h2><div class="scroll"><table>
+{% for r in reviews %}<tr><td><b>{{ r['coffee'] }}</b> by {{ r['username'] }}<br>{{ r['text'] }}</td>
+<td><form method="post" action="{{ url_for('admin_delete_review', id=r['id']) }}"><button class="danger">Delete</button></form></td></tr>
+{% else %}<tr><td>No reviews yet.</td></tr>{% endfor %}</table></div>
+<h2>Users</h2><div class="scroll"><table>
+{% for u in users %}<tr><td>{{ u['username'] }}{{ ' (admin)' if u['is_admin'] }}</td><td>
+{% if u['id'] != g.user['id'] %}<form method="post" action="{{ url_for('admin_delete_user', id=u['id']) }}" onsubmit="return confirm('Delete this user?')"><button class="danger">Delete</button></form>{% endif %}</td></tr>{% endfor %}</table></div>
+{% endblock %}
